@@ -1,0 +1,1 @@
+This is the home page to our GitHub. Here you can find some information that will help you contribute to this project. 
