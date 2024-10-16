@@ -9,5 +9,3 @@ Now, before you compile the application for your device, you need to update the 
 To do this go to File -> Packages -> Update to Latest Package Versions 
 
 <img width="610" alt="image" src="https://github.com/user-attachments/assets/5c1ef390-6d5d-4be0-97e3-491b0e191c9e">
-
-# test 
