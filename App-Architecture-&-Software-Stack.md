@@ -22,5 +22,10 @@ From Client A's perspective, they will have to get the UUID of Client B from the
 
 <img width="372" alt="image" src="https://github.com/user-attachments/assets/458898a2-c165-4262-9b6d-21c2159eb71a">
 
+Note that the message is in Json format. From here are the available options for Server Message Type. 
+
+<img width="459" alt="image" src="https://github.com/user-attachments/assets/1113b135-4e23-485e-85d8-dc31fb302b46">
+
+
 
 
