@@ -14,6 +14,13 @@ And you can see the RTCVideoWrapper class we created to hold our RTCVideoRendere
 
 <img width="558" alt="image" src="https://github.com/user-attachments/assets/c9af103c-738c-4e4c-b46d-8279048278a0">
 
+### How does Calling Work?
+
+In order to explain how calling works, we have to explain a little bit about how calling in WebRTC in general works. Suppose Client A and Client B are connected to a server, we want Client A to call Client B (us). How does this happen? 
+
+From Client A's perspective, they will have to get the UUID of Client B from the server. Then Client A will send an OFFER message to the server, with the destination being the UUID of Client B. The structure of the message is as follows: 
+
+<img width="372" alt="image" src="https://github.com/user-attachments/assets/458898a2-c165-4262-9b6d-21c2159eb71a">
 
 
 
