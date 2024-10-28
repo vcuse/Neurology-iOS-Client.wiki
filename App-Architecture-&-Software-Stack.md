@@ -45,4 +45,6 @@ let message: [String: Any] = [
     ]
 ]
 ```
-A special note, when you are the caller (client A in this case) you must make the unique ID for the connectionId and label. Please use a secure library when generating this random string. (you will need to store it, as it identifies the data channel later on).
+A special note, when you are the caller (client A in this case) you must generate the unique address for the connectionId. To do this in Swift you can copy this code 
+<img width="886" alt="image" src="https://github.com/user-attachments/assets/3cb39509-fc8b-4e1c-81c0-6fe8c13681f9">
+And afterwards, get the string by accessing datachannel.label.
