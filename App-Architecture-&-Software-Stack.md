@@ -45,4 +45,4 @@ let message: [String: Any] = [
     ]
 ]
 ```
-
+A special note, when you are the caller (client A in this case) you must make the unique ID for the connectionId and label. Please use a secure library when generating this random string. (you will need to store it, as it identifies the data channel later on).
