@@ -27,14 +27,22 @@ Note that the message is in Json format. From here are the available options for
 <img width="459" alt="image" src="https://github.com/user-attachments/assets/1113b135-4e23-485e-85d8-dc31fb302b46">
 
 Suppose we are looking at Client A's perspective when they call. Their message sent to the server (in order to call client B) would look like this. (In this example, client B's UUID would be 1188-1343-3434-1433).
-
-`let message: [String: Any] = [
-            "type": "OFFER",
-            "src": self.ourPeerID,
-            "dst": "1188-1343-3434-1433",
-            "payload": [
-                "reason": "declined"
-            ]
-        ]`
-
+```swift
+let message: [String: Any] = [
+    "type": "OFFER",
+    "src": self.ourPeerID,
+    "dst": "1188-1343-3434-1433",
+    "payload": [
+        "sdp": ["type":"offer,
+                "sdp":OfferSDP,
+                "type" : "data",
+                "connectionId" : "38324randomnumber",
+                "browser": "firefox",
+                "label": "38324randomnumber", //must be same as connectionId
+                "reliable" : "false",
+                "serialization" : "binary"
+        ]
+    ]
+]
+```
 
