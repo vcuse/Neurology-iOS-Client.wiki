@@ -1,7 +1,7 @@
 * [Home](./Home)
 * [App Architecture & Software Stack](./App-Architecture-&-Software-Stack)
   * [User Interface](./App-Architecture-&-Software-Stack#user-interface)
-  * [App Architecture & Software Stack](./App-Architecture-&-Software-Stack#swiftui-views-that-contain-uikit-views)
+  * [Swift UI Views that Contain uiKit Views](./App-Architecture-&-Software-Stack#swiftui-views-that-contain-uikit-views)
 * [Get Started Developing](./Get-Started-Developing)
 
 
