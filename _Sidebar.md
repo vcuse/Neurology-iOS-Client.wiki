@@ -2,6 +2,7 @@
 * [App Architecture & Software Stack](./App-Architecture-&-Software-Stack)
   * [User Interface](./App-Architecture-&-Software-Stack#user-interface)
   * [Swift UI Views that Contain uiKit Views](./App-Architecture-&-Software-Stack#swiftui-views-that-contain-uikit-views)
+  * [How Does Calling Work?](./App-Architecture-&-Software-Stack#how-does-calling-work)
 * [Get Started Developing](./Get-Started-Developing)
 
 
