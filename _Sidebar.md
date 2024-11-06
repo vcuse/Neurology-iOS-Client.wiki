@@ -1,6 +1,6 @@
   * [Home](./Home)
   * [App Architecture & Software Stack](./App-Architecture-&-Software-Stack)
-   *[user interface](./App-Architecture-&-Software-Stack#user-interface)
+   * [user interface](./App-Architecture-&-Software-Stack#user-interface)
   * [Get Started Developing](./Get-Started-Developing)
 
 
