@@ -43,7 +43,11 @@ let message: [String: Any] = [
 ]
 ```
 A special note, when you are the caller (client A in this case) you must generate the unique address for the connectionId. To do this in Swift you can copy this code 
-<img width="886" alt="image" src="https://github.com/user-attachments/assets/3cb39509-fc8b-4e1c-81c0-6fe8c13681f9">
-And afterwards, get the string by accessing datachannel.label.
+```swift
+private func createDataChannel() -> String {
+    let uuid = UUID().uuidString.replacingOccurrences(of: "-", with: "")
+    return String(uuid.prefix(14))
+}
+```
 
 If you are the person being called (Client B in this case). You must first handle the Offer Message BEFORE you append any candidates to your connection!
