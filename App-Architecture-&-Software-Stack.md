@@ -16,17 +16,21 @@ And you can see the RTCVideoWrapper class we created to hold our RTCVideoRendere
 
 # How does Calling Work?
 
-In order to explain how calling works, we have to explain a little bit about how calling in WebRTC in general works. Suppose Client A and Client B are connected to a server, we want Client A to call Client B (us). How does this happen? 
+In order to explain how calling works, we have to explain a little bit about how calling in WebRTC works in general. Suppose Client A and Client B are connected to a server, Client A wants to call Client B (us). How does this happen? 
 
-From Client A's perspective, they will have to get the UUID of Client B from the server. Then Client A will send an OFFER message to the server, with the destination being the UUID of Client B. The structure of the message is as follows: 
+First, Client A will have to get the UUID of Client B from the server. 
 
-<img width="372" alt="image" src="https://github.com/user-attachments/assets/458898a2-c165-4262-9b6d-21c2159eb71a">
+Next, Client A must generate the unique address for the connectionId. To do this in Swift you can copy this code:
+```swift
+private func createDataChannel() -> String {
+    let uuid = UUID().uuidString.replacingOccurrences(of: "-", with: "")
+    return String(uuid.prefix(14))
+}
+```
 
-Note that the message is in Json format. From here are the available options for Server Message Type. 
+Then, using WebRTCClient's offer method, Client A will create an SDP offer, set the local SDP, and construct and send an SDP OFFER message (in JSON format) to send to the server.
 
-<img width="459" alt="image" src="https://github.com/user-attachments/assets/1113b135-4e23-485e-85d8-dc31fb302b46">
-
-Suppose we are looking at Client A's perspective when they call. Their message sent to the server (in order to call client B) would look like this. (Client B's UUID is represented by 'id').
+The structure of the offer message is as follows:
 ```swift
 let message: [String: Any] = [
      "dst": id,
@@ -42,12 +46,10 @@ let message: [String: Any] = [
       "src": self.ourPeerID
 ]
 ```
-A special note, when you are the caller (client A in this case) you must generate the unique address for the connectionId. To do this in Swift you can copy this code 
-```swift
-private func createDataChannel() -> String {
-    let uuid = UUID().uuidString.replacingOccurrences(of: "-", with: "")
-    return String(uuid.prefix(14))
-}
-```
+The variable 'id', the destination, is the UUID of Client B.  
+Note that the type must of type OFFER
 
-If you are the person being called (Client B in this case). You must first handle the Offer Message BEFORE you append any candidates to your connection!
+Switching perspectives, Client B will then receive this offer message and read it.
+If they choose to answer, they will construct and send an 'answer' message, which contains their answer SDP.
+
+Then, Client A will grab the SDP from that message and create an RTCSessionDescription for the answer SDP, and set the remote SDP on the peer connection. 
