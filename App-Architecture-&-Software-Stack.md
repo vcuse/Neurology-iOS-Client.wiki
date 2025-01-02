@@ -29,20 +29,17 @@ Note that the message is in Json format. From here are the available options for
 Suppose we are looking at Client A's perspective when they call. Their message sent to the server (in order to call client B) would look like this. (In this example, client B's UUID would be 1188-1343-3434-1433).
 ```swift
 let message: [String: Any] = [
-    "type": "OFFER",
-    "src": self.ourPeerID,
-    "dst": "1188-1343-3434-1433",
-    "payload": [
-        "sdp": ["type":"offer,
-                "sdp":OfferSDP,
-                "type" : "data",
-                "connectionId" : "38324randomnumber",
-                "browser": "firefox",
-                "label": "38324randomnumber", //must be same as connectionId
-                "reliable" : "false",
-                "serialization" : "binary"
-        ]
-    ]
+     "dst": id,
+     "payload": [
+          "connectionId": self.connectionId,
+          "sdp": [
+               "type": "offer",
+               "sdp": sdp.sdp,
+          ],
+          "type": "media"
+      ],
+      "type": "OFFER",
+      "src": self.ourPeerID
 ]
 ```
 A special note, when you are the caller (client A in this case) you must generate the unique address for the connectionId. To do this in Swift you can copy this code 
